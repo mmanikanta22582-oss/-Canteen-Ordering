@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<!-- saved from url=(0032)http://127.0.0.1:5500/index.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MRDUT Canteen Ordering</title>
+    <!-- Link to CSS file -->
+    <link rel="stylesheet" href="./MRDUT Canteen Ordering_files/style.css">
+     <link rel="icon" type="image/png" href="https://mrdu.edu.in/assets/brand/logo.png">
+</head>
+<body>
+
+    <header>
+        <h1>MRDUT Canteen Ordering</h1>
+        <div class="filter-buttons">
+            <button data-category="all" onclick="filterItems('all')">All</button>
+            <button data-category="meals" onclick="filterItems('meals')">Meals</button>
+            <button data-category="Tifins" onclick="filterItems('Tifins')">Tifins</button>
+            <button data-category="snacks" onclick="filterItems('snacks')">Snacks</button>
+            <button data-category="beverages" onclick="filterItems('beverages')">Beverages</button>
+        </div>
+        <button id="toggle-cart-btn">View Cart(<span id="cart-count">0</span>)</button>
+    </header>
+
+    <main>
+        <section id="menu-section">
+            <h2>Today's Menu</h2>
+            <div id="menu-container">
+    <div class="menu-card">
+      <div>
+        <img src="./MRDUT Canteen Ordering_files/veg-biryani-instant-pot.jpg" alt="Veg Biryani">
+        <span class="badge meals">meals</span>
+        <h3>Veg Biryani</h3>
+        <p class="item-desc">Freshly prepared canteen special.</p>
+      </div>
+      <div class="card-footer">
+        <span class="item-price">₹80</span>
+        <div class="card-buttons">
+          <input type="number" min="1" value="1" id="qty-1" class="qty-input">
+          <button class="add-btn" onclick="addItem(1)">Add</button>
+          <button class="del-btn" onclick="deleteItem(1)">Delete</button>
+        </div>
+      </div>
+    </div>
+  
+    <div class="menu-card">
+      <div>
+        <img src="./MRDUT Canteen Ordering_files/images" alt="Chicken Biryani">
+        <span class="badge meals">meals</span>
+        <h3>Chicken Biryani</h3>
+        <p class="item-desc">Freshly prepared canteen special.</p>
+      </div>
+      <div class="card-footer">
+        <span class="item-price">₹120</span>
+        <div class="card-buttons">
+          <input type="number" min="1" value="1" id="qty-2" class="qty-input">
+          <button class="add-btn" onclick="addItem(2)">Add</button>
+          <button class="del-btn" onclick="deleteItem(2)">Delete</button>
+        </div>
+      </div>
+    </div>
+  
+    <div class="menu-card">
+      <div>
+        <img src="./MRDUT Canteen Ordering_files/bdd2a4ab3c0a93b0a2231d6e9671a847.jpg" alt="Meals combo">
+        <span class="badge meals">meals</span>
+        <h3>Meals combo</h3>
+        <p class="item-desc">Freshly prepared canteen special.</p>
+      </div>
+      <div class="card-footer">
+        <span class="item-price">₹100</span>
+        <div class="card-buttons">
+          <input type="number" min="1" value="1" id="qty-3" class="qty-input">
+          <button class="add-btn" onclick="addItem(3)">Add</button>
+          <button class="del-btn" onclick="deleteItem(3)">Delete</button>
+        </div>
+      </div>
+    </div>
+  
+    <div class="menu-card">
+      <div>
+        <img src="./MRDUT Canteen Ordering_files/images(1)" alt="Dosa">
+        <span class="badge tifins">tifins</span>
+        <h3>Dosa</h3>
+        <p class="item-desc">Freshly prepared canteen special.</p>
+      </div>
+      <div class="card-footer">
+        <span class="item-price">₹20</span>
+        <div class="card-buttons">
+          <input type="number" min="1" value="1" id="qty-4" class="qty-input">
+          <button class="add-btn" onclick="addItem(4)">Add</button>
+          <button class="del-btn" onclick="deleteItem(4)">Delete</button>
+        </div>
+      </div>
+    </div>
+  
+    <div class="menu-card">
+      <div>
+        <img src="./MRDUT Canteen Ordering_files/images(2)" alt="Idli">
+        <span class="badge tifins">tifins</span>
+        <h3>Idli</h3>
+        <p class="item-desc">Freshly prepared canteen special.</p>
+      </div>
+      <div class="card-footer">
+        <span class="item-price">₹15</span>
+        <div class="card-buttons">
+          <input type="number" min="1" value="1" id="qty-5" class="qty-input">
+          <button class="add-btn" onclick="addItem(5)">Add</button>
+          <button class="del-btn" onclick="deleteItem(5)">Delete</button>
+        </div>
+      </div>
+    </div>
+  
+    <div class="menu-card">
+      <div>
+        <img src="./MRDUT Canteen Ordering_files/breakfast-meals-pure.jpg" alt="puri">
+        <span class="badge tifins">tifins</span>
+        <h3>puri</h3>
+        <p class="item-desc">Freshly prepared canteen special.</p>
+      </div>
+      <div class="card-footer">
+        <span class="item-price">₹20</span>
+        <div class="card-buttons">
+          <input type="number" min="1" value="1" id="qty-6" class="qty-input">
+          <button class="add-btn" onclick="addItem(6)">Add</button>
+          <button class="del-btn" onclick="deleteItem(6)">Delete</button>
+        </div>
+      </div>
+    </div>
+  
+    <div class="menu-card">
+      <div>
+        <img src="./MRDUT Canteen Ordering_files/images(3)" alt="Samosa">
+        <span class="badge snacks">snacks</span>
+        <h3>Samosa</h3>
+        <p class="item-desc">Freshly prepared canteen special.</p>
+      </div>
+      <div class="card-footer">
+        <span class="item-price">₹10</span>
+        <div class="card-buttons">
+          <input type="number" min="1" value="1" id="qty-7" class="qty-input">
+          <button class="add-btn" onclick="addItem(7)">Add</button>
+          <button class="del-btn" onclick="deleteItem(7)">Delete</button>
+        </div>
+      </div>
+    </div>
+  
+    <div class="menu-card">
+      <div>
+        <img src="./MRDUT Canteen Ordering_files/images(4)" alt="Vada Pav">
+        <span class="badge snacks">snacks</span>
+        <h3>Vada Pav</h3>
+        <p class="item-desc">Freshly prepared canteen special.</p>
+      </div>
+      <div class="card-footer">
+        <span class="item-price">₹15</span>
+        <div class="card-buttons">
+          <input type="number" min="1" value="1" id="qty-8" class="qty-input">
+          <button class="add-btn" onclick="addItem(8)">Add</button>
+          <button class="del-btn" onclick="deleteItem(8)">Delete</button>
+        </div>
+      </div>
+    </div>
+  
+    <div class="menu-card">
+      <div>
+        <img src="./MRDUT Canteen Ordering_files/images(5)" alt="puff">
+        <span class="badge snacks">snacks</span>
+        <h3>puff</h3>
+        <p class="item-desc">Freshly prepared canteen special.</p>
+      </div>
+      <div class="card-footer">
+        <span class="item-price">₹15</span>
+        <div class="card-buttons">
+          <input type="number" min="1" value="1" id="qty-9" class="qty-input">
+          <button class="add-btn" onclick="addItem(9)">Add</button>
+          <button class="del-btn" onclick="deleteItem(9)">Delete</button>
+        </div>
+      </div>
+    </div>
+  
+    <div class="menu-card">
+      <div>
+        <img src="./MRDUT Canteen Ordering_files/images(6)" alt="Tea">
+        <span class="badge beverages">beverages</span>
+        <h3>Tea</h3>
+        <p class="item-desc">Freshly prepared canteen special.</p>
+      </div>
+      <div class="card-footer">
+        <span class="item-price">₹10</span>
+        <div class="card-buttons">
+          <input type="number" min="1" value="1" id="qty-10" class="qty-input">
+          <button class="add-btn" onclick="addItem(10)">Add</button>
+          <button class="del-btn" onclick="deleteItem(10)">Delete</button>
+        </div>
+      </div>
+    </div>
+  
+    <div class="menu-card">
+      <div>
+        <img src="./MRDUT Canteen Ordering_files/blog-easy-coffee-recipe-at-home-cover_ce3809b1-35ce-4721-b2df-d8fc77e8ce20.jpg" alt="Coffee">
+        <span class="badge beverages">beverages</span>
+        <h3>Coffee</h3>
+        <p class="item-desc">Freshly prepared canteen special.</p>
+      </div>
+      <div class="card-footer">
+        <span class="item-price">₹15</span>
+        <div class="card-buttons">
+          <input type="number" min="1" value="1" id="qty-11" class="qty-input">
+          <button class="add-btn" onclick="addItem(11)">Add</button>
+          <button class="del-btn" onclick="deleteItem(11)">Delete</button>
+        </div>
+      </div>
+    </div>
+  
+    <div class="menu-card">
+      <div>
+        <img src="./MRDUT Canteen Ordering_files/images(7)" alt="Sprite">
+        <span class="badge beverages">beverages</span>
+        <h3>Sprite</h3>
+        <p class="item-desc">Freshly prepared canteen special.</p>
+      </div>
+      <div class="card-footer">
+        <span class="item-price">₹20</span>
+        <div class="card-buttons">
+          <input type="number" min="1" value="1" id="qty-12" class="qty-input">
+          <button class="add-btn" onclick="addItem(12)">Add</button>
+          <button class="del-btn" onclick="deleteItem(12)">Delete</button>
+        </div>
+      </div>
+    </div>
+  
+    <div class="menu-card">
+      <div>
+        <img src="./MRDUT Canteen Ordering_files/71c4-IN64DL._AC_UF350,350_QL80_.jpg" alt="Dite Coke">
+        <span class="badge beverages">beverages</span>
+        <h3>Dite Coke</h3>
+        <p class="item-desc">Freshly prepared canteen special.</p>
+      </div>
+      <div class="card-footer">
+        <span class="item-price">₹50</span>
+        <div class="card-buttons">
+          <input type="number" min="1" value="1" id="qty-13" class="qty-input">
+          <button class="add-btn" onclick="addItem(13)">Add</button>
+          <button class="del-btn" onclick="deleteItem(13)">Delete</button>
+        </div>
+      </div>
+    </div>
+  
+    <div class="menu-card">
+      <div>
+        <img src="./MRDUT Canteen Ordering_files/images(8)" alt="Egg Biryani">
+        <span class="badge meals">meals</span>
+        <h3>Egg Biryani</h3>
+        <p class="item-desc">Freshly prepared canteen special.</p>
+      </div>
+      <div class="card-footer">
+        <span class="item-price">₹90</span>
+        <div class="card-buttons">
+          <input type="number" min="1" value="1" id="qty-14" class="qty-input">
+          <button class="add-btn" onclick="addItem(14)">Add</button>
+          <button class="del-btn" onclick="deleteItem(14)">Delete</button>
+        </div>
+      </div>
+    </div>
+  
+    <div class="menu-card">
+      <div>
+        <img src="./MRDUT Canteen Ordering_files/images(9)" alt="Paneer Biryani">
+        <span class="badge meals">meals</span>
+        <h3>Paneer Biryani</h3>
+        <p class="item-desc">Freshly prepared canteen special.</p>
+      </div>
+      <div class="card-footer">
+        <span class="item-price">₹110</span>
+        <div class="card-buttons">
+          <input type="number" min="1" value="1" id="qty-15" class="qty-input">
+          <button class="add-btn" onclick="addItem(15)">Add</button>
+          <button class="del-btn" onclick="deleteItem(15)">Delete</button>
+        </div>
+      </div>
+    </div>
+  
+    <div class="menu-card">
+      <div>
+        <img src="./MRDUT Canteen Ordering_files/images(10)" alt="Veg Fried Rice">
+        <span class="badge meals">meals</span>
+        <h3>Veg Fried Rice</h3>
+        <p class="item-desc">Freshly prepared canteen special.</p>
+      </div>
+      <div class="card-footer">
+        <span class="item-price">₹70</span>
+        <div class="card-buttons">
+          <input type="number" min="1" value="1" id="qty-16" class="qty-input">
+          <button class="add-btn" onclick="addItem(16)">Add</button>
+          <button class="del-btn" onclick="deleteItem(16)">Delete</button>
+        </div>
+      </div>
+    </div>
+  
+    <div class="menu-card">
+      <div>
+        <img src="./MRDUT Canteen Ordering_files/images(11)" alt="Chicken Fried Rice">
+        <span class="badge meals">meals</span>
+        <h3>Chicken Fried Rice</h3>
+        <p class="item-desc">Freshly prepared canteen special.</p>
+      </div>
+      <div class="card-footer">
+        <span class="item-price">₹100</span>
+        <div class="card-buttons">
+          <input type="number" min="1" value="1" id="qty-17" class="qty-input">
+          <button class="add-btn" onclick="addItem(17)">Add</button>
+          <button class="del-btn" onclick="deleteItem(17)">Delete</button>
+        </div>
+      </div>
+    </div>
+  
+    <div class="menu-card">
+      <div>
+        <img src="./MRDUT Canteen Ordering_files/curd-rice-featured.jpg" alt="Curd Rice">
+        <span class="badge meals">meals</span>
+        <h3>Curd Rice</h3>
+        <p class="item-desc">Freshly prepared canteen special.</p>
+      </div>
+      <div class="card-footer">
+        <span class="item-price">₹50</span>
+        <div class="card-buttons">
+          <input type="number" min="1" value="1" id="qty-18" class="qty-input">
+          <button class="add-btn" onclick="addItem(18)">Add</button>
+          <button class="del-btn" onclick="deleteItem(18)">Delete</button>
+        </div>
+      </div>
+    </div>
+  
+    <div class="menu-card">
+      <div>
+        <img src="./MRDUT Canteen Ordering_files/images(12)" alt="Chapati">
+        <span class="badge meals">meals</span>
+        <h3>Chapati</h3>
+        <p class="item-desc">Freshly prepared canteen special.</p>
+      </div>
+      <div class="card-footer">
+        <span class="item-price">₹50</span>
+        <div class="card-buttons">
+          <input type="number" min="1" value="1" id="qty-19" class="qty-input">
+          <button class="add-btn" onclick="addItem(19)">Add</button>
+          <button class="del-btn" onclick="deleteItem(19)">Delete</button>
+        </div>
+      </div>
+    </div>
+  
+    <div class="menu-card">
+      <div>
+        <img src="./MRDUT Canteen Ordering_files/images(13)" alt="Masala Dosa">
+        <span class="badge tifins">tifins</span>
+        <h3>Masala Dosa</h3>
+        <p class="item-desc">Freshly prepared canteen special.</p>
+      </div>
+      <div class="card-footer">
+        <span class="item-price">₹35</span>
+        <div class="card-buttons">
+          <input type="number" min="1" value="1" id="qty-20" class="qty-input">
+          <button class="add-btn" onclick="addItem(20)">Add</button>
+          <button class="del-btn" onclick="deleteItem(20)">Delete</button>
+        </div>
+      </div>
+    </div>
+  
+    <div class="menu-card">
+      <div>
+        <img src="./MRDUT Canteen Ordering_files/images(14)" alt=" Vada">
+        <span class="badge tifins">tifins</span>
+        <h3> Vada</h3>
+        <p class="item-desc">Freshly prepared canteen special.</p>
+      </div>
+      <div class="card-footer">
+        <span class="item-price">₹20</span>
+        <div class="card-buttons">
+          <input type="number" min="1" value="1" id="qty-21" class="qty-input">
+          <button class="add-btn" onclick="addItem(21)">Add</button>
+          <button class="del-btn" onclick="deleteItem(21)">Delete</button>
+        </div>
+      </div>
+    </div>
+  
+    <div class="menu-card">
+      <div>
+        <img src="./MRDUT Canteen Ordering_files/images(15)" alt="Upma">
+        <span class="badge tifins">tifins</span>
+        <h3>Upma</h3>
+        <p class="item-desc">Freshly prepared canteen special.</p>
+      </div>
+      <div class="card-footer">
+        <span class="item-price">₹20</span>
+        <div class="card-buttons">
+          <input type="number" min="1" value="1" id="qty-22" class="qty-input">
+          <button class="add-btn" onclick="addItem(22)">Add</button>
+          <button class="del-btn" onclick="deleteItem(22)">Delete</button>
+        </div>
+      </div>
+    </div>
+  
+    <div class="menu-card">
+      <div>
+        <img src="./MRDUT Canteen Ordering_files/images(16)" alt="Pongal">
+        <span class="badge tifins">tifins</span>
+        <h3>Pongal</h3>
+        <p class="item-desc">Freshly prepared canteen special.</p>
+      </div>
+      <div class="card-footer">
+        <span class="item-price">₹30</span>
+        <div class="card-buttons">
+          <input type="number" min="1" value="1" id="qty-23" class="qty-input">
+          <button class="add-btn" onclick="addItem(23)">Add</button>
+          <button class="del-btn" onclick="deleteItem(23)">Delete</button>
+        </div>
+      </div>
+    </div>
+  
+    <div class="menu-card">
+      <div>
+        <img src="./MRDUT Canteen Ordering_files/images(17)" alt="Parotta">
+        <span class="badge tifins">tifins</span>
+        <h3>Parotta</h3>
+        <p class="item-desc">Freshly prepared canteen special.</p>
+      </div>
+      <div class="card-footer">
+        <span class="item-price">₹30</span>
+        <div class="card-buttons">
+          <input type="number" min="1" value="1" id="qty-24" class="qty-input">
+          <button class="add-btn" onclick="addItem(24)">Add</button>
+          <button class="del-btn" onclick="deleteItem(24)">Delete</button>
+        </div>
+      </div>
+    </div>
+  
+    <div class="menu-card">
+      <div>
+        <img src="./MRDUT Canteen Ordering_files/images(18)" alt="Mirchi Bajji">
+        <span class="badge snacks">snacks</span>
+        <h3>Mirchi Bajji</h3>
+        <p class="item-desc">Freshly prepared canteen special.</p>
+      </div>
+      <div class="card-footer">
+        <span class="item-price">₹15</span>
+        <div class="card-buttons">
+          <input type="number" min="1" value="1" id="qty-25" class="qty-input">
+          <button class="add-btn" onclick="addItem(25)">Add</button>
+          <button class="del-btn" onclick="deleteItem(25)">Delete</button>
+        </div>
+      </div>
+    </div>
+  
+    <div class="menu-card">
+      <div>
+        <img src="./MRDUT Canteen Ordering_files/images(19)" alt="Punugulu">
+        <span class="badge snacks">snacks</span>
+        <h3>Punugulu</h3>
+        <p class="item-desc">Freshly prepared canteen special.</p>
+      </div>
+      <div class="card-footer">
+        <span class="item-price">₹20</span>
+        <div class="card-buttons">
+          <input type="number" min="1" value="1" id="qty-26" class="qty-input">
+          <button class="add-btn" onclick="addItem(26)">Add</button>
+          <button class="del-btn" onclick="deleteItem(26)">Delete</button>
+        </div>
+      </div>
+    </div>
+  
+    <div class="menu-card">
+      <div>
+        <img src="./MRDUT Canteen Ordering_files/images(20)" alt="Egg Puff">
+        <span class="badge snacks">snacks</span>
+        <h3>Egg Puff</h3>
+        <p class="item-desc">Freshly prepared canteen special.</p>
+      </div>
+      <div class="card-footer">
+        <span class="item-price">₹20</span>
+        <div class="card-buttons">
+          <input type="number" min="1" value="1" id="qty-27" class="qty-input">
+          <button class="add-btn" onclick="addItem(27)">Add</button>
+          <button class="del-btn" onclick="deleteItem(27)">Delete</button>
+        </div>
+      </div>
+    </div>
+  
+    <div class="menu-card">
+      <div>
+        <img src="./MRDUT Canteen Ordering_files/images(21)" alt="French Fries">
+        <span class="badge snacks">snacks</span>
+        <h3>French Fries</h3>
+        <p class="item-desc">Freshly prepared canteen special.</p>
+      </div>
+      <div class="card-footer">
+        <span class="item-price">₹40</span>
+        <div class="card-buttons">
+          <input type="number" min="1" value="1" id="qty-28" class="qty-input">
+          <button class="add-btn" onclick="addItem(28)">Add</button>
+          <button class="del-btn" onclick="deleteItem(28)">Delete</button>
+        </div>
+      </div>
+    </div>
+  
+    <div class="menu-card">
+      <div>
+        <img src="./MRDUT Canteen Ordering_files/images(22)" alt="Buttermilk">
+        <span class="badge beverages">beverages</span>
+        <h3>Buttermilk</h3>
+        <p class="item-desc">Freshly prepared canteen special.</p>
+      </div>
+      <div class="card-footer">
+        <span class="item-price">₹15</span>
+        <div class="card-buttons">
+          <input type="number" min="1" value="1" id="qty-29" class="qty-input">
+          <button class="add-btn" onclick="addItem(29)">Add</button>
+          <button class="del-btn" onclick="deleteItem(29)">Delete</button>
+        </div>
+      </div>
+    </div>
+  
+    <div class="menu-card">
+      <div>
+        <img src="./MRDUT Canteen Ordering_files/images(23)" alt="Mango Juice">
+        <span class="badge beverages">beverages</span>
+        <h3>Mango Juice</h3>
+        <p class="item-desc">Freshly prepared canteen special.</p>
+      </div>
+      <div class="card-footer">
+        <span class="item-price">₹30</span>
+        <div class="card-buttons">
+          <input type="number" min="1" value="1" id="qty-30" class="qty-input">
+          <button class="add-btn" onclick="addItem(30)">Add</button>
+          <button class="del-btn" onclick="deleteItem(30)">Delete</button>
+        </div>
+      </div>
+    </div>
+  
+    <div class="menu-card">
+      <div>
+        <img src="./MRDUT Canteen Ordering_files/images(24)" alt="lemon Juice">
+        <span class="badge beverages">beverages</span>
+        <h3>lemon Juice</h3>
+        <p class="item-desc">Freshly prepared canteen special.</p>
+      </div>
+      <div class="card-footer">
+        <span class="item-price">₹30</span>
+        <div class="card-buttons">
+          <input type="number" min="1" value="1" id="qty-31" class="qty-input">
+          <button class="add-btn" onclick="addItem(31)">Add</button>
+          <button class="del-btn" onclick="deleteItem(31)">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+        </section>
+   <!-- class hidden will helps to hide this class -->
+        <section id="cart-section" class="hidden">
+            <h2>Your Order</h2>
+            <input type="text" id="student-name" placeholder="Enter Student Name / Roll No">
+            
+            <div id="cart-items"></div>
+
+            <div class="bill-summary">
+                <p>Subtotal: ₹<span id="subtotal">0</span></p>
+                <p>GST (5%): ₹<span id="tax">0</span></p>
+                <p><strong>Total: ₹<span id="total-amount">0</span></strong></p>
+            </div>
+
+            <div class="cart-actions">
+                <button id="clear-btn">Clear Cart</button>
+                <button id="order-btn">Generate Bill &amp; Token</button>
+            </div>
+        </section>
+
+        <section id="receipt-section" class="hidden">
+            <h2>Order Confirmed!</h2>
+            <h3>Token #<span id="token-number">---</span></h3>
+
+            <div class="receipt-details">
+                <p><strong>Student Name:</strong> <span id="receipt-student-name"></span></p>
+                <p><strong>Order Date/Time:</strong> <span id="receipt-date"></span></p>
+
+                <h4>Itemized Bill:</h4>
+                <ul id="receipt-items-list"></ul>
+
+                <p><strong>Final Paid Amount:</strong> ₹<span id="receipt-total-amount">0.00</span></p>
+            </div>
+
+            <button id="new-order-btn">Print / New Order</button>
+        </section>
+
+        <audio id="order-sound" src="media/order_beep.mp3"></audio>
+    </main>
+<!-- 127.0.0.1:5500/Canteen_Ordering%20Project/index.html -->
+    <!-- Link to JS file at the bottom -->
+    <script src="./MRDUT Canteen Ordering_files/script.js.download"></script>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+
+</body></html>
